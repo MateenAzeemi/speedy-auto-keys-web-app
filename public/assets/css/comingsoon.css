@@ -1,0 +1,198 @@
+:root {
+    --default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --heading-font: "Raleway", sans-serif;
+    --nav-font: "Poppins", sans-serif;
+    --bauhaus-font:  Arial;
+    --primary-color: #CD8E33;
+    --secondary-color: #F5E17F;
+    --dark-overlay: #261705;
+    --light-text: #ffffff;
+    --dark-text: #333333;
+    --gradient-bg: linear-gradient(45deg, #D4A511, #FFFD8D, #FFC200);
+    /* --dark-background: #1a1a1a; */
+    --text-color: #ffffff;
+    --hover-text-color: #000000;
+}
+
+/* Background Overlay */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    background-blend-mode: overlay;
+    background-color: var(--dark-background);
+    z-index: -1;
+}
+
+/* Button Styles */
+.btn-custom {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-custom:hover {
+    background-color: var(--secondary-color);
+    color: var(--hover-text-color);
+}
+
+/* Gradient Background */
+.gradient-bg {
+    background: var(--gradient-bg);
+}
+
+/* Custom Styles for Text and Elements */
+.text-yellow-400 {
+    color: var(--primary-color);
+}
+
+.text-yellow-300 {
+    color: var(--secondary-color);
+}
+
+.bg-red-600 {
+    background-color: #ec0606;
+}
+
+.bg-yellow-500 {
+    background-color: var(--primary-color);
+}
+
+.bg-yellow-500:hover {
+    background-color: var(--secondary-color);
+}
+
+.bg-black {
+    background-color: var(--dark-background);
+}
+
+.text-gray-400 {
+    color: #9CA3AF;
+}
+
+.text-gray-500 {
+    color: #6B7280;
+}
+
+.text-gray-800 {
+    color: #1F2937;
+}
+
+/* Rotated Red Box */
+.rotated-red-box {
+    background-color: #ec0606;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transform: rotate(3deg);
+    position: relative;
+}
+
+.rotated-black-box {
+    background-color: #000000;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    /* transform: rotate(1deg); */
+    position: relative;
+}
+
+/* Decorative Key */
+.decorative-key {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    z-index: 10;
+}
+
+.decorative-key svg {
+    height: 3rem;
+    width: 3rem;
+    transform: rotate(45deg);
+    color: var(--primary-color);
+}
+
+/* Content Box */
+.content-box {
+    background-color: var(--dark-background);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+/* App Store Buttons */
+.app-store-button {
+    background-color: var(--dark-background);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #374151;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.app-store-button:hover {
+    background-color: #111827;
+}
+
+/* Email Signup Input */
+.email-signup-input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem 0 0 0.5rem;
+    color: var(--dark-text);
+    outline: none;
+}
+
+.email-signup-button {
+    background-color: var(--primary-color);
+    color: var(--dark-text);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    transition: background-color 0.3s;
+}
+
+.email-signup-button:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Custom Typography */
+.bauhaus-title {
+    font-family: var(--bauhaus-font);
+    /* color: var(--secondary-color); */
+}
+
+.custom-title {
+    font-family: var(--bauhaus-font);
+    color: var(--primary-color);
+}
+
+/* Pricing Card Specific Styles */
+.rotated-pricing-card {
+    transform: rotate(3deg);
+}
+
+.decorative-key {
+    position: absolute;
+    top: -1.8rem;
+    right: -2.2rem;
+    z-index: 10;
+}
+
+.decorative-key svg {
+    height: 4rem;
+    width: 4rem;
+    transform: rotate(5deg);
+    color: var(--primary-color);
+}

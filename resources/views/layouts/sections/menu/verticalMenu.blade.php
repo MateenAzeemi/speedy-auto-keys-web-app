@@ -1,0 +1,191 @@
+@php
+$userRole = auth()->user()->role;
+@endphp
+@if ($userRole === 'admin')
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-dark">
+
+  <!-- ! Hide app brand if navbar-full -->
+  <div class="app-brand demo">
+    <a href="{{url('/')}}" class="app-brand-link">
+      <span class="app-brand-logo demo">
+        <img src="{{ asset('assets/images/PNG Logo Files/Transparent Logo.png') }}" alt="Logo" width="170" , height="190">
+      </span>
+      <!-- <span class="app-brand-text demo menu-text fw-bold mt-1 text-muted" style="font-size: 20px; margin-left: -20px;">
+        {{ config('variables.templateName') }}
+      </span> -->
+
+    </a>
+
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+      <i class="bx bx-chevron-left bx-sm d-flex align-items-center justify-content-center"></i>
+    </a>
+  </div>
+
+  <div class="menu-inner-shadow"></div>
+
+  <ul class="menu-inner py-1">
+    @foreach ($menuData[0]->menu as $menu)
+
+    {{-- adding active and open class if child is active --}}
+    @php
+    $userRole = auth()->user()->role; // Get logged-in user role
+    @endphp
+
+    @if (!isset($menu->role) || in_array($userRole, $menu->role))
+    {{-- menu headers --}}
+    @if (isset($menu->menuHeader))
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text text-muted">{{ __($menu->menuHeader) }}</span>
+    </li>
+    @else
+
+    {{-- active menu method --}}
+    @php
+    $activeClass = null;
+    $currentRouteName = Route::currentRouteName();
+
+    if ($currentRouteName === $menu->slug) {
+    $activeClass = 'active';
+    }
+    elseif (isset($menu->submenu)) {
+    if (gettype($menu->slug) === 'array') {
+    foreach($menu->slug as $slug){
+    if (str_contains($currentRouteName,$slug) and strpos($currentRouteName,$slug) === 0) {
+    $activeClass = 'active open';
+    }
+    }
+    }
+    else{
+    if (str_contains($currentRouteName,$menu->slug) and strpos($currentRouteName,$menu->slug) === 0) {
+    $activeClass = 'active open';
+    }
+    }
+    }
+    @endphp
+
+    {{-- main menu --}}
+    <li class="menu-item {{$activeClass}}">
+      <a href="{{ isset($menu->url) ? url($menu->url) : 'javascript:void(0);' }}"
+        class="{{ isset($menu->submenu) ? 'menu-link menu-toggle' : 'menu-link' }}"
+        @if (isset($menu->target) and !empty($menu->target)) target="_blank" @endif
+        style="color: var(--bs-text-muted);">
+
+
+        @isset($menu->icon)
+        <i class="{{ $menu->icon }} text-muted"></i>
+        @endisset
+        <div class="text-muted">{{ isset($menu->name) ? __($menu->name) : '' }}</div>
+        {{-- @isset($menu->badge)
+        <div class="badge rounded-pill bg-{{ $menu->badge[0] }} text-uppercase ms-auto">{{ $menu->badge[1] }}</div>
+        @endisset --}}
+      </a>
+
+      {{-- submenu --}}
+      @isset($menu->submenu)
+      @include('layouts.sections.menu.submenu',['menu' => $menu->submenu])
+      @endisset
+    </li>
+    @endif
+
+    @endif
+
+    @endforeach
+  </ul>
+
+</aside>
+
+
+@else
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-dark">
+
+  <!-- ! Hide app brand if navbar-full -->
+  <div class="app-brand demo">
+    <a href="{{url('/')}}" class="app-brand-link">
+      <span class="app-brand-logo demo">
+        <img src="{{ asset('assets/images/PNG Logo Files/Transparent Logo.png') }}" alt="Logo" width="170" , height="190">
+      </span>
+      <!-- <span class="app-brand-text demo menu-text fw-bold mt-1 text-muted" style="font-size: 20px; margin-left: -20px;">
+        {{ config('variables.templateName') }}
+      </span> -->
+
+    </a>
+
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+      <i class="bx bx-chevron-left bx-sm d-flex align-items-center justify-content-center"></i>
+    </a>
+  </div>
+
+  <div class="menu-inner-shadow"></div>
+
+  <ul class="menu-inner py-1">
+    @foreach ($menuData[0]->menu as $menu)
+
+    {{-- adding active and open class if child is active --}}
+    @php
+    $userRole = auth()->user()->role; // Get logged-in user role
+    @endphp
+
+    @if (!isset($menu->role) || in_array($userRole, $menu->role))
+    {{-- menu headers --}}
+    @if (isset($menu->menuHeader))
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text text-muted">{{ __($menu->menuHeader) }}</span>
+    </li>
+    @else
+
+    {{-- active menu method --}}
+    @php
+    $activeClass = null;
+    $currentRouteName = Route::currentRouteName();
+
+    if ($currentRouteName === $menu->slug) {
+    $activeClass = 'active';
+    }
+    elseif (isset($menu->submenu)) {
+    if (gettype($menu->slug) === 'array') {
+    foreach($menu->slug as $slug){
+    if (str_contains($currentRouteName,$slug) and strpos($currentRouteName,$slug) === 0) {
+    $activeClass = 'active open';
+    }
+    }
+    }
+    else{
+    if (str_contains($currentRouteName,$menu->slug) and strpos($currentRouteName,$menu->slug) === 0) {
+    $activeClass = 'active open';
+    }
+    }
+    }
+    @endphp
+
+    {{-- main menu --}}
+    <li class="menu-item {{$activeClass}}">
+      <a href="{{ isset($menu->url) ? url($menu->url) : 'javascript:void(0);' }}"
+        class="{{ isset($menu->submenu) ? 'menu-link menu-toggle' : 'menu-link' }}"
+        @if (isset($menu->target) and !empty($menu->target)) target="_blank" @endif
+        style="color: var(--bs-text-muted);">
+
+
+        @isset($menu->icon)
+        <i class="{{ $menu->icon }} text-muted"></i>
+        @endisset
+        <div class="text-muted">{{ isset($menu->name) ? __($menu->name) : '' }}</div>
+        {{-- @isset($menu->badge)
+        <div class="badge rounded-pill bg-{{ $menu->badge[0] }} text-uppercase ms-auto">{{ $menu->badge[1] }}</div>
+        @endisset --}}
+      </a>
+
+      {{-- submenu --}}
+      @isset($menu->submenu)
+      @include('layouts.sections.menu.submenu',['menu' => $menu->submenu])
+      @endisset
+    </li>
+    @endif
+
+    @endif
+
+    @endforeach
+  </ul>
+
+</aside>
+@endif

@@ -1,0 +1,243 @@
+{
+  "menu": [
+    {
+      "menuHeader": "DASHBOARD",
+      "role": [
+        "locksmith"
+      ]
+    },
+    {
+      "url": "/",
+      "name": "Dashboards",
+      "icon": "menu-icon tf-icons bx bx-home-smile",
+      "slug": "dashboard",
+      "role": [
+        "locksmith"
+      ],
+      "badge": [
+        "danger",
+        "5"
+      ],
+      "submenu": [
+        {
+          "url": "/locksmith/dashboard",
+          "name": "Analytics",
+          "slug": "locksmith.dashboard"
+        }
+      ]
+    },
+    {
+      "menuHeader": "DASHBOARD",
+      "role": [
+        "admin"
+      ]
+    },
+    {
+      "url": "/",
+      "name": "Dashboards",
+      "icon": "menu-icon tf-icons bx bx-home-smile",
+      "slug": "dashboard",
+      "role": [
+        "admin"
+      ],
+      "badge": [
+        "danger",
+        "5"
+      ],
+      "submenu": [
+        {
+          "url": "/admin/dashboard",
+          "name": "Analytics",
+          "slug": "dashboard-analytics"
+        }
+      ]
+    },
+    {
+      "menuHeader": "Profile",
+      "role": [
+        "locksmith"
+      ]
+    },
+    {
+      "name": "Manage Profile",
+      "icon": "menu-icon tf-icons bx bx-user-circle",
+      "slug": "locksmith.profile",
+      "role": [
+        "locksmith"
+      ],
+      "submenu": [
+        {
+          "url": "locksmith/profile",
+          "name": "Edit/View Profile",
+          "slug": "locksmith.profile.view"
+        }
+      ]
+    },
+    {
+      "menuHeader": "Update Password",
+      "role": [
+        "locksmith"
+      ]
+    },
+    {
+      "name": "Manage Account",
+      "icon": "menu-icon tf-icons bx bx-lock",
+      "slug": "locksmith.change-password",
+      "role": [
+        "locksmith"
+      ],
+      "submenu": [
+        {
+          "url": "locksmith/change-password",
+          "name": "Change Password",
+          "slug": "locksmith.change-password"
+        },
+        {
+          "url": "locksmith/account-deactivation",
+          "name": "Deactivate Account",
+          "slug": "locksmith.account.deactivate"
+        }
+      ]
+    },
+    {
+      "menuHeader": "Customers",
+      "role": [
+        "admin"
+      ]
+    },
+    {
+      "name": "Customer Management",
+      "icon": "menu-icon tf-icons bx bx-user-circle",
+      "slug": "admin.customers",
+      "role": [
+        "admin"
+      ],
+      "submenu": [
+        {
+          "url": "admin/customers/view-customers",
+          "name": "View Customers",
+          "slug": "admin.customers.view"
+        }
+      ]
+    },
+    {
+      "menuHeader": "LOCKSMITHS",
+      "role": [
+        "admin"
+      ]
+    },
+    {
+      "name": "LockSmith Management",
+      "icon": "menu-icon tf-icons bx bx-briefcase-alt",
+      "slug": "admin.locksmith",
+      "role": [
+        "admin"
+      ],
+      "submenu": [
+        {
+          "url": "admin/locksmith/view-locksmith",
+          "name": "View LockSmith",
+          "slug": "admin.locksmith.view"
+        }
+      ]
+    },
+    {
+      "menuHeader": "ORDERS",
+      "role": [
+        "admin"
+      ]
+    },
+    {
+      "name": "Order Management",
+      "icon": "menu-icon tf-icons bx bx bx-package",
+      "slug": "admin.orders",
+      "role": [
+        "admin"
+      ],
+      "submenu": [
+        {
+          "url": "admin/orders/view-orders",
+          "name": "View Orders",
+          "slug": "admin.orders.view"
+        }
+      ]
+    },
+    {
+      "menuHeader": "PRODUCTS",
+      "role": [
+        "admin"
+      ]
+    },
+    {
+      "name": "Product Management",
+      "icon": "menu-icon tf-icons bx bx bx-shopping-bag",
+      "slug": [
+        "admin.products",
+        "admin.programming-types"
+      ],
+      "role": [
+        "admin"
+      ],
+      "submenu": [
+        {
+          "url": "admin/products/view-products",
+          "name": "View Products",
+          "slug": "admin.products.view"
+        },
+        {
+          "url": "admin/programming-types/view-programming-types",
+          "name": "View Programming Types",
+          "slug": "admin.programming-types.view"
+        },
+         {
+          "url": "admin/suppliers",
+          "name": "Suppliers",
+          "slug": "admin.suppliers"
+        }
+
+      ]
+    },
+    {
+      "menuHeader": "SHIPPING",
+      "role": [
+        "admin"
+      ]
+    },
+    {
+      "name": "Shipping Management",
+      "icon": "menu-icon tf-icons bx bx bx-cube-alt",
+      "slug": "admin.shippings",
+      "role": [
+        "admin"
+      ],
+      "submenu": [
+        {
+          "url": "admin/shippings/view-shipping-options",
+          "name": "View Shipping Options",
+          "slug": "admin.shippings.view"
+        }
+      ]
+    },
+    {
+      "menuHeader": "Appointments",
+      "role": [
+        "locksmith"
+      ]
+    },
+    {
+      "name": "Manage Appointments",
+      "icon": "menu-icon tf-icons bx bx-user-circle",
+      "slug": "locksmith.appointments",
+      "role": [
+        "locksmith"
+      ],
+      "submenu": [
+        {
+          "url": "locksmith/appointments",
+          "name": "View All Appointments",
+          "slug": "locksmith.appointments.view"
+        }
+      ]
+    }
+  ]
+}
